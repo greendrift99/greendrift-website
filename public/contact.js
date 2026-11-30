@@ -5,3 +5,5 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(step===0){documen
 document.querySelector('#contact-again').addEventListener('click',()=>{form.reset();interest='Investor model';requestId=crypto.randomUUID();form.hidden=false;document.querySelector('#contact-success').hidden=true;root.classList.remove('contact-is-complete');document.querySelector('#contact-status').textContent='';document.querySelector('#contact-interest-note').textContent=notes[interest];showStep(0);});
 const observer=new IntersectionObserver(entries=>{root.classList.toggle('contact-in-view',entries[0].isIntersecting);},{threshold:.1});observer.observe(root);
 })(window.jQuery);
+
+(()=>{const part=new URLSearchParams(location.search).get("part");if(part){const field=document.querySelector("#contact-form [name=message]");if(field)field.value="I would like pricing and availability for: "+part.slice(0,250);}})();

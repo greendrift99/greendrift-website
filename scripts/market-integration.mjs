@@ -22,6 +22,7 @@ assert.equal((await call('catalog')).data.products.length,1);
 assert.equal((await call('product',{...p,id:product.id},buyer)).code,403);
 let order={product_id:product.id,quantity:2,name:'QA Buyer',phone:'0000000000',address:'QA isolated test address',consent:true,requestId:randomUUID()};
 let o=await call('request-order',order,buyer);assert.equal(o.code,201,JSON.stringify(o.data));assert.equal((await call('request-order',order,buyer)).data.id,o.data.id);assert.equal((await call('orders',null,buyer)).data.orders.length,1);assert.equal((await call('orders',null,seller)).data.orders.length,0);
+await db`UPDATE market_products SET catalog_only=true WHERE id=${product.id}`;assert.equal((await call('request-order',{...order,requestId:randomUUID()},buyer)).code,409);await db`UPDATE market_products SET catalog_only=false WHERE id=${product.id}`;
 assert.equal((await call('order-status',{id:o.data.id,status:'delivered'},seller)).code,409);
 assert.equal((await call('order-status',{id:o.data.id,status:'accepted'},seller)).code,200);
 assert.equal((await call('product',{...p,id:product.id},seller)).code,200);assert.equal((await call('catalog')).data.products.length,0);

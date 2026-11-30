@@ -11,3 +11,5 @@ CREATE INDEX IF NOT EXISTS market_orders_user ON market_orders(user_id);
 CREATE INDEX IF NOT EXISTS market_sessions_expiry ON market_sessions(expires_at);
 ALTER TABLE market_orders ADD COLUMN IF NOT EXISTS request_key text;
 CREATE UNIQUE INDEX IF NOT EXISTS market_orders_request_key ON market_orders(request_key);
+ALTER TABLE market_products ADD COLUMN IF NOT EXISTS catalog_only boolean NOT NULL DEFAULT false;
+ALTER TABLE market_products ADD COLUMN IF NOT EXISTS price_checked_at date;
